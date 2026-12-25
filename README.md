@@ -1,0 +1,118 @@
+# Doodlos MCP Server
+
+MCP server for [Doodlos](https://doodlos.com): turn a text brief into a finished 1080p video with AI script, visuals, voice-over, music and 3D motion design — paid per call in USDC on Base via [x402](https://www.x402.org/).
+
+## Features
+
+- **`generate_video`** — create a 20–360 s video (16:9, 9:16 or 1:1) from a prompt. Pays the x402 challenge automatically from your Base wallet.
+- **`get_video`** — free polling of a job's status, progress and result; returns the `content_url` once the MP4 is ready (307 redirect to storage, kept 30 days).
+
+Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 s = 9 USDC). A per-call cap (`DOODLOS_MAX_PRICE_USDC`, default `10`) is enforced before signing any payment.
+
+## Requirements
+
+- Node.js 20+
+- One of:
+  - **x402 (recommended, pay per call):** a dedicated Base wallet with USDC and a little ETH — set `X402_PRIVATE_KEY`.
+  - **Doodlos API key:** a `sk-dlb-...` key from [doodlos.com/api-keys](https://doodlos.com/api-keys) — set `DOODLOS_API_KEY` (uses your credits instead of x402).
+
+## Install
+
+### Claude Desktop / Cursor / VS Code / other stdio MCP clients
+
+```json
+{
+  "mcpServers": {
+    "doodlos": {
+      "command": "npx",
+      "args": ["-y", "github:novabiz-enterprise/doodlos-mcp"],
+      "env": {
+        "X402_PRIVATE_KEY": "0xYOUR_BASE_WALLET_PRIVATE_KEY",
+        "DOODLOS_MAX_PRICE_USDC": "10"
+      }
+    }
+  }
+}
+```
+
+When the package is published to npm, `"args": ["-y", "doodlos-mcp"]` works too.
+
+### Run locally from source
+
+```bash
+npm install
+npm run build
+X402_PRIVATE_KEY=0x... node dist/index.js
+```
+
+### Docker
+
+```bash
+docker build -t doodlos-mcp .
+docker run --rm -i -e X402_PRIVATE_KEY=0x... doodlos-mcp
+```
+
+## Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `X402_PRIVATE_KEY` | One of the two | 0x-prefixed 32-byte private key of a Base wallet holding USDC (and a little ETH). Also accepts `EVM_PRIVATE_KEY`. Keep this wallet dedicated and low-balance. |
+| `DOODLOS_API_KEY` | One of the two | Doodlos API key (`sk-dlb-...`). Used only when no x402 key is set. |
+| `DOODLOS_MAX_PRICE_USDC` | No | Maximum USDC the server agrees to pay per x402 call. Default `10` (covers a 360 s video at 9 USDC). |
+| `DOODLOS_BASE_URL` | No | API base URL. Default `https://doodlos.com`. |
+
+## Tools
+
+### `generate_video`
+
+Input:
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `prompt` | string (min 20 chars) | — | Brief: product, audience, key message, tone, visual style, CTA. |
+| `duration` | integer 20–360 | `20` | Video length in seconds. Price = duration × 0.025 USDC. |
+| `aspect_ratio` | `16:9` \| `9:16` \| `1:1` | `16:9` | Landscape, vertical or square. |
+| `language` | string | `en` | Voice-over language (BCP-47, e.g. `fr`, `ar`, `pt-BR`). |
+| `music` | string | off | `"off"` or a library track id. |
+| `voice` | boolean | `true` | Include AI voice-over. |
+
+Returns the job object (with `id`, `status`, `content_url`, and the x402 `payment` settlement — transaction hash and payer — when paying on-chain). Poll `get_video` until `status` is `completed`.
+
+### `get_video`
+
+Input: `{ "id": "job_..." }` — returns status, progress, result and `content_url` (free, no payment). When completed, fetch `content_url` to get the MP4.
+
+## Payment flow (x402)
+
+1. The server calls `POST https://doodlos.com/api/x402/videos`.
+2. Doodlos replies `402` with x402 v2 requirements (0.025 USDC per second, USDC on Base, `payTo` wallet in the challenge).
+3. The server checks the price against `DOODLOS_MAX_PRICE_USDC`, signs an EIP-3009 `transferWithAuthorization` with your wallet, and retries with `PAYMENT-SIGNATURE`.
+4. Doodlos verifies and settles the payment on-chain, creates the video job, and returns the settlement transaction hash.
+
+Only USDC on Base mainnet (`eip155:8453`, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) is accepted. No API key, account, or subscription is needed for x402 mode.
+
+## Security
+
+- The private key is read only from the environment and is never logged or sent anywhere except as an EIP-3009 signature.
+- Use a dedicated hot wallet holding only the USDC you are willing to spend; the per-call cap protects against unexpected price changes.
+- `get_video` is free and read-only.
+
+## Development
+
+```bash
+npm install
+npm test
+npm run typecheck
+npm run build
+```
+
+## Links
+
+- Website: https://doodlos.com
+- OpenAPI: https://doodlos.com/openapi.json
+- x402 manifest: https://doodlos.com/.well-known/x402
+- Nevermined listing: https://nevermined.app/catalog/doodlos-ai-video-motion-design-generation-x402
+
+## License
+
+MIT
