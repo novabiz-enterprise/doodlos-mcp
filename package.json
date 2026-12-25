@@ -1,6 +1,7 @@
 {
   "name": "doodlos-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "io.github.novabiz-enterprise/doodlos-mcp",
   "description": "MCP server for Doodlos: generate AI videos with 3D motion design and pay per call via x402 (USDC on Base).",
   "type": "module",
   "bin": {
@@ -10,7 +11,8 @@
     "dist",
     "README.md",
     "LICENSE",
-    "Dockerfile"
+    "Dockerfile",
+    "server.json"
   ],
   "engines": {
     "node": ">=20"

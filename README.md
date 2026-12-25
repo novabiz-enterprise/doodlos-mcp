@@ -25,7 +25,7 @@ Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 
   "mcpServers": {
     "doodlos": {
       "command": "npx",
-      "args": ["-y", "github:novabiz-enterprise/doodlos-mcp"],
+      "args": ["-y", "doodlos-mcp"],
       "env": {
         "X402_PRIVATE_KEY": "0xYOUR_BASE_WALLET_PRIVATE_KEY",
         "DOODLOS_MAX_PRICE_USDC": "10"
@@ -35,7 +35,7 @@ Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 
 }
 ```
 
-When the package is published to npm, `"args": ["-y", "doodlos-mcp"]` works too.
+Package: [npmjs.com/package/doodlos-mcp](https://www.npmjs.com/package/doodlos-mcp). You can also install directly from GitHub with `"args": ["-y", "github:novabiz-enterprise/doodlos-mcp"]`.
 
 ### Run locally from source
 
@@ -108,6 +108,8 @@ npm run build
 
 ## Links
 
+- npm: https://www.npmjs.com/package/doodlos-mcp
+- Glama: https://glama.ai/mcp/servers/novabiz-enterprise/doodlos-mcp
 - Website: https://doodlos.com
 - OpenAPI: https://doodlos.com/openapi.json
 - x402 manifest: https://doodlos.com/.well-known/x402

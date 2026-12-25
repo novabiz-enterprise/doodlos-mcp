@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.novabiz-enterprise/doodlos-mcp",
+  "title": "Doodlos AI Video",
+  "description": "Generate 20-360 s AI videos with 3D motion design, paid per call via x402 (USDC on Base).",
+  "icons": [
+    {
+      "src": "https://doodlos.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/novabiz-enterprise/doodlos-mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "websiteUrl": "https://doodlos.com",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "doodlos-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "Base wallet private key (0x...) holding USDC (and a little ETH) for x402 pay-per-call payments. Recommended payment mode; alternative to DOODLOS_API_KEY.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "DOODLOS_API_KEY",
+          "description": "Optional Doodlos API key (sk-dlb-...). Used only when no x402 private key is set.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "DOODLOS_MAX_PRICE_USDC",
+          "description": "Maximum USDC the server agrees to pay per x402 call (default 10).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
