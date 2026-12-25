@@ -25,7 +25,8 @@ function normalizePrivateKey(raw: string | undefined): `0x${string}` | undefined
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): DoodlosConfig {
   const baseUrl = (env.DOODLOS_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
-  const rawMax = env.DOODLOS_MAX_PRICE_USDC ?? String(DEFAULT_MAX_PRICE_USDC);
+  const rawMax =
+    (env.DOODLOS_MAX_PRICE_USDC || "").trim() || String(DEFAULT_MAX_PRICE_USDC);
   const maxPriceUsdc = Number(rawMax);
   if (!Number.isFinite(maxPriceUsdc) || maxPriceUsdc <= 0) {
     throw new Error(

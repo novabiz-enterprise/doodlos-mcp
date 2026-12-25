@@ -46,6 +46,11 @@ describe("loadConfig", () => {
     );
   });
 
+  it("falls back to the default when DOODLOS_MAX_PRICE_USDC is empty", () => {
+    const config = loadConfig({ DOODLOS_MAX_PRICE_USDC: "  " });
+    expect(config.maxPriceUsdc).toBe(10);
+  });
+
   it("rejects an invalid max price", () => {
     expect(() => loadConfig({ DOODLOS_MAX_PRICE_USDC: "0" })).toThrow(
       /Invalid DOODLOS_MAX_PRICE_USDC/,

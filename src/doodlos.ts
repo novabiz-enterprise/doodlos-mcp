@@ -67,17 +67,23 @@ async function readError(res: Response): Promise<DoodlosError> {
   }
   const rec = body && typeof body === "object" ? (body as Record<string, unknown>) : null;
   const error = rec && typeof rec.error === "object" ? (rec.error as Record<string, unknown>) : null;
-  const message =
+  const rawError =
     (error && typeof error.message === "string" && error.message) ||
     (rec && typeof rec.message === "string" && rec.message) ||
     (rec && typeof rec.error === "string" && rec.error) ||
-    `Doodlos API request failed with HTTP ${res.status}`;
+    undefined;
   const code =
     error && typeof error.code === "string"
       ? error.code
       : rec && typeof rec.code === "string"
         ? rec.code
-        : undefined;
+        : rawError;
+  const message =
+    res.status === 402
+      ? rawError === "insufficient_balance"
+        ? "x402 payment rejected: insufficient_balance. Fund the buyer wallet with USDC on Base (and a little ETH for gas), then retry."
+        : `x402 payment rejected: ${rawError ?? "payment did not verify"}. Check the 402 requirements and your wallet balance.`
+      : rawError ?? `Doodlos API request failed with HTTP ${res.status}`;
   return new DoodlosError(res.status, message, code, body);
 }
 
