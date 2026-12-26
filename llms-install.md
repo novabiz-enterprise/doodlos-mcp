@@ -28,6 +28,28 @@ Payment mode (choose one):
 
 Optional: `DOODLOS_BASE_URL` (default `https://doodlos.com`).
 
+### Hermes Agent (Nous Research)
+
+CLI (note: `--args` must come last):
+
+```bash
+hermes mcp add doodlos --command npx --env X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_PRIVATE_KEY --env DOODLOS_MAX_PRICE_USDC=10 --args -y doodlos-mcp
+```
+
+`~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  doodlos:
+    command: "npx"
+    args: ["-y", "doodlos-mcp"]
+    env:
+      X402_PRIVATE_KEY: "${X402_PRIVATE_KEY}"
+      DOODLOS_MAX_PRICE_USDC: "10"
+```
+
+Hermes exposes `mcp_doodlos_generate_video` and `mcp_doodlos_get_video`; reload with `/reload mcp` after editing the config.
+
 ## 2. Restart the MCP client and verify
 
 - The server starts with: `[doodlos-mcp] ready (payment mode: ..., base: https://doodlos.com, max price: ...)`.

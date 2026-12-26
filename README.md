@@ -46,6 +46,29 @@ Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 
 
 Package: [npmjs.com/package/doodlos-mcp](https://www.npmjs.com/package/doodlos-mcp). You can also install directly from GitHub with `"args": ["-y", "github:novabiz-enterprise/doodlos-mcp"]`. AI agents setting this up for a user can follow [`llms-install.md`](./llms-install.md).
 
+### Hermes Agent (Nous Research)
+
+```bash
+hermes mcp add doodlos --command npx \
+  --env X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_PRIVATE_KEY \
+  --env DOODLOS_MAX_PRICE_USDC=10 \
+  --args -y doodlos-mcp
+```
+
+Or in `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  doodlos:
+    command: "npx"
+    args: ["-y", "doodlos-mcp"]
+    env:
+      X402_PRIVATE_KEY: "${X402_PRIVATE_KEY}"
+      DOODLOS_MAX_PRICE_USDC: "10"
+```
+
+Hermes registers the tools as `mcp_doodlos_generate_video` and `mcp_doodlos_get_video`.
+
 ### Run locally from source
 
 ```bash
