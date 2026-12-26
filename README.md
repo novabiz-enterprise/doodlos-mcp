@@ -1,5 +1,7 @@
 # Doodlos MCP Server
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/novabiz-enterprise/doodlos-mcp)
+
 MCP server for [Doodlos](https://doodlos.com): turn a text brief into a finished 1080p video with AI script, visuals, voice-over, music and 3D motion design — paid per call in USDC on Base via [x402](https://www.x402.org/).
 
 ## Features
@@ -109,6 +111,7 @@ npm run build
 ## Links
 
 - npm: https://www.npmjs.com/package/doodlos-mcp
+- mcpservers.org: https://mcpservers.org/servers/novabiz-enterprise/doodlos-mcp
 - Glama: https://glama.ai/mcp/servers/novabiz-enterprise/doodlos-mcp
 - Website: https://doodlos.com
 - OpenAPI: https://doodlos.com/openapi.json
