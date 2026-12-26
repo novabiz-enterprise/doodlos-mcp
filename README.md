@@ -46,6 +46,16 @@ Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 
 
 Package: [npmjs.com/package/doodlos-mcp](https://www.npmjs.com/package/doodlos-mcp). You can also install directly from GitHub with `"args": ["-y", "github:novabiz-enterprise/doodlos-mcp"]`. AI agents setting this up for a user can follow [`llms-install.md`](./llms-install.md).
 
+### Remote MCP server (Claude Connectors, ChatGPT Apps) — no install
+
+Doodlos also hosts a **Streamable HTTP** MCP server at **`https://doodlos.com/api/mcp`** with `generate_video`, `get_video` and `get_profile` (signed-in account, free).
+
+- **Claude (web / desktop custom connector):** Settings → Connectors → Add custom connector → URL `https://doodlos.com/api/mcp`. Choose **OAuth** (automatic registration / DCR) or **API key** with a `sk-dlb-...` key from [doodlos.com/api-keys](https://doodlos.com/api-keys).
+- **ChatGPT Apps / developer mode:** add a connector with URL `https://doodlos.com/api/mcp` and sign in with **OAuth** (DCR is supported).
+- **Any Streamable HTTP MCP client:** send `Authorization: Bearer <OAuth access token or Doodlos API key>`. Unauthenticated calls return `401` with `WWW-Authenticate: Bearer resource_metadata="https://doodlos.com/.well-known/oauth-protected-resource"`.
+- OAuth 2.1 discovery: `https://doodlos.com/.well-known/oauth-protected-resource` and `https://doodlos.com/.well-known/oauth-authorization-server` (PKCE S256 required, dynamic client registration at `https://doodlos.com/api/oauth/register`, refresh tokens, revocation).
+- Remote billing uses **Doodlos credits** (1 credit per second of 1080p video: 20 s = 20 credits, 360 s = 360 credits; `get_video` and `get_profile` are free), paid from the signed-in Doodlos account. The stdio server above stays available for pay-per-call x402 wallets.
+
 ### Hermes Agent (Nous Research)
 
 From the Hermes plugin catalog (recommended; portable plugin in [`hermes-plugin/`](./hermes-plugin)):
@@ -123,6 +133,10 @@ Returns the job object (with `id`, `status`, `content_url`, and the x402 `paymen
 ### `get_video`
 
 Input: `{ "id": "job_..." }` — returns status, progress, result and `content_url` (free, no payment). When completed, fetch `content_url` to get the MP4.
+
+### `get_profile` (remote server only)
+
+Input: `{}` — returns the signed-in Doodlos account (`id`, `name`, `email`, `nickname`). Free and read-only; used by the hosted server to identify whose credits are being spent.
 
 ## Payment flow (x402)
 

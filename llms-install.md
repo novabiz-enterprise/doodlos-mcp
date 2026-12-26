@@ -60,10 +60,20 @@ mcp_servers:
 
 Hermes exposes `mcp__doodlos__generate_video` and `mcp__doodlos__get_video`; reload with `/reload mcp` after editing the config. With the plugin, the server is marked `untrusted`, so Hermes asks before each tool call.
 
+### Remote MCP server (Claude Connectors, ChatGPT Apps — no install)
+
+For clients that support remote MCP (Streamable HTTP), use **`https://doodlos.com/api/mcp`** instead of npx:
+
+- **Claude custom connector:** URL `https://doodlos.com/api/mcp`; choose OAuth (DCR) or API key (`Authorization: Bearer sk-dlb-...`).
+- **ChatGPT Apps / developer mode:** URL `https://doodlos.com/api/mcp` with OAuth (DCR supported).
+- **Manual clients:** `Authorization: Bearer <OAuth access token or Doodlos API key>`; discovery at `https://doodlos.com/.well-known/oauth-protected-resource` and `https://doodlos.com/.well-known/oauth-authorization-server`.
+- Billing on the remote server uses Doodlos credits (1 credit per second of 1080p video, 20 credits minimum; `get_video` and `get_profile` are free). The remote server exposes a third tool, `get_profile`.
+- Unauthenticated calls return `401` with `WWW-Authenticate: Bearer resource_metadata="https://doodlos.com/.well-known/oauth-protected-resource"`; tokens are opaque OAuth 2.1 access tokens bound to `https://doodlos.com/api/mcp`.
+
 ## 2. Restart the MCP client and verify
 
 - The server starts with: `[doodlos-mcp] ready (payment mode: ..., base: https://doodlos.com, max price: ...)`.
-- `tools/list` must return exactly two tools: `generate_video` and `get_video`.
+- `tools/list` on the stdio server must return exactly two tools: `generate_video` and `get_video` (the remote server at `https://doodlos.com/api/mcp` also returns `get_profile`).
 - Quick free check: call `get_video` with `{ "id": "job_LbWHKkzkmxAZMOLG" }`; it returns status/result data without any payment.
 - Paid check: call `generate_video` with a prompt of at least 20 characters and `duration: 20` (costs 0.50 USDC in x402 mode, or 20 Doodlos credits with an API key); then poll `get_video` until `status` is `completed` and open `content_url`.
 
