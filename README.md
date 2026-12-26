@@ -16,7 +16,7 @@ Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 
 - Product promo videos, short-form ads and vertical video ads for TikTok, Reels and YouTube Shorts
 - Explainer videos and faceless videos with AI script, visuals, multilingual voice-over and music
 - 3D motion-design intros, logo reveals, 3D card decks, camera moves and glitch/typographic transitions
-- Automated text-to-video generation from Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline or any stdio MCP client
+- Automated text-to-video generation from Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, Hermes Agent or any stdio MCP client
 
 ## Requirements
 
@@ -48,11 +48,21 @@ Package: [npmjs.com/package/doodlos-mcp](https://www.npmjs.com/package/doodlos-m
 
 ### Hermes Agent (Nous Research)
 
+From the Hermes plugin catalog (recommended; portable plugin in [`hermes-plugin/`](./hermes-plugin)):
+
+```bash
+hermes plugins install doodlos
+hermes plugins enable doodlos
+hermes plugins config doodlos   # stores X402_PRIVATE_KEY (or DOODLOS_API_KEY) in ~/.hermes/.env
+```
+
+Or configure the MCP server directly:
+
 ```bash
 hermes mcp add doodlos --command npx \
   --env X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_PRIVATE_KEY \
   --env DOODLOS_MAX_PRICE_USDC=10 \
-  --args -y doodlos-mcp
+  --args -y doodlos-mcp@1.0.2
 ```
 
 Or in `~/.hermes/config.yaml`:
@@ -61,13 +71,13 @@ Or in `~/.hermes/config.yaml`:
 mcp_servers:
   doodlos:
     command: "npx"
-    args: ["-y", "doodlos-mcp"]
+    args: ["-y", "doodlos-mcp@1.0.2"]
     env:
       X402_PRIVATE_KEY: "${X402_PRIVATE_KEY}"
       DOODLOS_MAX_PRICE_USDC: "10"
 ```
 
-Hermes registers the tools as `mcp_doodlos_generate_video` and `mcp_doodlos_get_video`.
+Hermes registers the tools as `mcp__doodlos__generate_video` and `mcp__doodlos__get_video`; run `/reload mcp` after editing the config.
 
 ### Run locally from source
 

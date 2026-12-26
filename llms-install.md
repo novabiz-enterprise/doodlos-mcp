@@ -30,10 +30,20 @@ Optional: `DOODLOS_BASE_URL` (default `https://doodlos.com`).
 
 ### Hermes Agent (Nous Research)
 
-CLI (note: `--args` must come last):
+Hermes plugin catalog (recommended; portable plugin in `hermes-plugin/`):
 
 ```bash
-hermes mcp add doodlos --command npx --env X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_PRIVATE_KEY --env DOODLOS_MAX_PRICE_USDC=10 --args -y doodlos-mcp
+hermes plugins install doodlos
+hermes plugins enable doodlos
+hermes plugins config doodlos
+```
+
+`hermes plugins config doodlos` asks for `X402_PRIVATE_KEY` (or `DOODLOS_API_KEY`) and saves it to `~/.hermes/.env`; run `/reload mcp` in a running session afterwards.
+
+Or configure the MCP server directly (note: `--args` must come last):
+
+```bash
+hermes mcp add doodlos --command npx --env X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_PRIVATE_KEY --env DOODLOS_MAX_PRICE_USDC=10 --args -y doodlos-mcp@1.0.2
 ```
 
 `~/.hermes/config.yaml`:
@@ -42,13 +52,13 @@ hermes mcp add doodlos --command npx --env X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_P
 mcp_servers:
   doodlos:
     command: "npx"
-    args: ["-y", "doodlos-mcp"]
+    args: ["-y", "doodlos-mcp@1.0.2"]
     env:
       X402_PRIVATE_KEY: "${X402_PRIVATE_KEY}"
       DOODLOS_MAX_PRICE_USDC: "10"
 ```
 
-Hermes exposes `mcp_doodlos_generate_video` and `mcp_doodlos_get_video`; reload with `/reload mcp` after editing the config.
+Hermes exposes `mcp__doodlos__generate_video` and `mcp__doodlos__get_video`; reload with `/reload mcp` after editing the config. With the plugin, the server is marked `untrusted`, so Hermes asks before each tool call.
 
 ## 2. Restart the MCP client and verify
 

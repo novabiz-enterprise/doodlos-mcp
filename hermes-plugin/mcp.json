@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "doodlos": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "doodlos-mcp@1.0.2"],
+      "env": {
+        "X402_PRIVATE_KEY": "${X402_PRIVATE_KEY}",
+        "DOODLOS_API_KEY": "${DOODLOS_API_KEY}",
+        "DOODLOS_MAX_PRICE_USDC": "${DOODLOS_MAX_PRICE_USDC}"
+      }
+    }
+  }
+}

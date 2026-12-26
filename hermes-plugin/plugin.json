@@ -1,0 +1,58 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "doodlos",
+  "version": "1.0.2",
+  "description": "Create finished 1080p videos from a text brief with Doodlos: AI script, visuals, voice-over, music and 3D motion design (20-360 s, 16:9/9:16/1:1), paid per video in USDC on Base via x402 (0.025 USDC per second; 20 s = 0.50 USDC, 360 s = 9 USDC). Runs the pinned doodlos-mcp@1.0.2 server locally over stdio through npx, with one workflow skill.",
+  "author": {
+    "name": "Novabiz",
+    "url": "https://doodlos.com"
+  },
+  "homepage": "https://doodlos.com",
+  "repository": "https://github.com/novabiz-enterprise/doodlos-mcp",
+  "license": "MIT",
+  "keywords": [
+    "doodlos",
+    "video",
+    "ai-video",
+    "text-to-video",
+    "video-generation",
+    "video-generator",
+    "motion-design",
+    "3d-motion-design",
+    "voice-over",
+    "x402",
+    "usdc",
+    "base",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "config_schema": {
+        "x402_private_key": {
+          "type": "secret",
+          "env": "X402_PRIVATE_KEY",
+          "label": "Base wallet private key (x402)",
+          "description": "A 0x... private key for a dedicated Base wallet holding USDC and a little ETH. Doodlos pays 0.025 USDC per second of video through x402; use a hot wallet holding only what you are willing to spend. Recommended payment mode."
+        },
+        "api_key": {
+          "type": "secret",
+          "env": "DOODLOS_API_KEY",
+          "label": "Doodlos API key (alternative)",
+          "description": "Optional sk-dlb-... key from https://doodlos.com/api-keys. Used only when no x402 private key is set; it spends that account's credits instead of USDC."
+        }
+      },
+      "servers": {
+        "doodlos": {
+          "trust": "untrusted",
+          "costs": {
+            "generate_video": {
+              "credits": [0.5, 9],
+              "note": "USDC on Base via x402: 0.025 USDC per second of requested duration (20 s = 0.50 USDC, 360 s = 9 USDC)"
+            }
+          },
+          "cost_unit": "USDC"
+        }
+      }
+    }
+  }
+}
