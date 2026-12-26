@@ -11,6 +11,13 @@ MCP server for [Doodlos](https://doodlos.com): turn a text brief into a finished
 
 Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 s = 9 USDC). A per-call cap (`DOODLOS_MAX_PRICE_USDC`, default `10`) is enforced before signing any payment.
 
+## Use cases
+
+- Product promo videos, short-form ads and vertical video ads for TikTok, Reels and YouTube Shorts
+- Explainer videos and faceless videos with AI script, visuals, multilingual voice-over and music
+- 3D motion-design intros, logo reveals, 3D card decks, camera moves and glitch/typographic transitions
+- Automated text-to-video generation from Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline or any stdio MCP client
+
 ## Requirements
 
 - Node.js 20+
