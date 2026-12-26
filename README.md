@@ -44,7 +44,7 @@ Pricing: **0.025 USDC per second** of requested duration (20 s = 0.50 USDC, 360 
 }
 ```
 
-Package: [npmjs.com/package/doodlos-mcp](https://www.npmjs.com/package/doodlos-mcp). You can also install directly from GitHub with `"args": ["-y", "github:novabiz-enterprise/doodlos-mcp"]`.
+Package: [npmjs.com/package/doodlos-mcp](https://www.npmjs.com/package/doodlos-mcp). You can also install directly from GitHub with `"args": ["-y", "github:novabiz-enterprise/doodlos-mcp"]`. AI agents setting this up for a user can follow [`llms-install.md`](./llms-install.md).
 
 ### Run locally from source
 
